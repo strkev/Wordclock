@@ -27,8 +27,8 @@ const unsigned int UDP_PORT = 8888;
 /* ========== Defaults ========== */
 const uint8_t DEFAULT_DAY_BRI_PERCENT = 80;
 const uint8_t DEFAULT_NIGHT_BRI_PERCENT = 20;
-const uint8_t DEFAULT_NIGHT_START = 22;  // Uhrzeit Nacht
-const uint8_t DEFAULT_NIGHT_END = 6;     // Uhrzeit Tag
+const uint8_t DEFAULT_NIGHT_START = 22;
+const uint8_t DEFAULT_NIGHT_END = 6;
 const CRGB DEFAULT_COLOR = CRGB(255, 225, 200);
 const uint8_t DEFAULT_DIALECT = 0;  // 0 = West, 1 = Ost
 
@@ -50,7 +50,6 @@ volatile uint8_t notificationType = 0; // 0=Ripple, 1=Wave, 2=Spiral, 3=Pulse, 4
 volatile bool hourlyChimeActive = false;
 int8_t lastChimeHour = -1;
 int lastMinute = -1;
-// WLAN-Zugangsdaten aus secrets.h
 const String storedSSID = SECRET_SSID;
 const String storedPass = SECRET_PASS;
 
@@ -69,11 +68,11 @@ const char *P_BT = "bedtime";
 
 /* Zeitzonen */
 const char* TZ_OPTIONS[] = {
-  "CET-1CEST,M3.5.0,M10.5.0/3", // Europa/Berlin
-  "GMT0BST,M3.5.0/1,M10.5.0",   // London
-  "EST5EDT,M3.2.0,M11.1.0",     // New York
-  "PST8PDT,M3.2.0,M11.1.0",     // Los Angeles
-  "UTC0"                        // UTC
+  "CET-1CEST,M3.5.0,M10.5.0/3",
+  "GMT0BST,M3.5.0/1,M10.5.0",
+  "EST5EDT,M3.2.0,M11.1.0",
+  "PST8PDT,M3.2.0,M11.1.0",
+  "UTC0"
 };
 const char* TZ_NAMES[] = {
   "Europa/Berlin (MEZ/MESZ)",
@@ -93,19 +92,17 @@ int pulseValue = 10;
 int pulseDir = 8;
 
 /* Status LED indices (layout-abhängig) */
-const uint8_t WIFI_LEDS_DE[4] = { 37, 38, 39, 40 };  // WIFI-Position auf deutschem Board
-const uint8_t WIFI_LEDS_EN[4] = { 7, 8, 9, 10 };     // WIFI-Position auf englischem Board
+const uint8_t WIFI_LEDS_DE[4] = { 37, 38, 39, 40 };
+const uint8_t WIFI_LEDS_EN[4] = { 7, 8, 9, 10 };
 
 inline const uint8_t* getWifiLeds() {
   return (dialectMode == 2) ? WIFI_LEDS_EN : WIFI_LEDS_DE;
 }
 
 /* ========== Word mapping (dein Layout) ========== */
-/* BASIS */
 const uint8_t ES_IST[] = { 0, 1, 3, 4, 5 };
 const uint8_t UHR[] = { 101, 100, 99 };
 
-/* MINUTEN */
 const uint8_t FUENF[] = { 7, 8, 9, 10 };
 const uint8_t ZEHN[] = { 18, 19, 20, 21 };
 const uint8_t ZWANZIG[] = { 11, 12, 13, 14, 15, 16, 17 };
@@ -117,7 +114,6 @@ const uint8_t HALB[] = { 44, 45, 46, 47 };
 /* DREIVIERTEL (LEDs 22-32) */
 const uint8_t DREIVIERTEL[] = { 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 };
 
-/* STUNDEN */
 const uint8_t DREI[] = { 66, 67, 68, 69 };
 const uint8_t VIER_H[] = { 73, 74, 75, 76 };
 const uint8_t FUENF_H[] = { 51, 52, 53, 54 };
@@ -133,11 +129,9 @@ const uint8_t ELF[] = { 49, 50, 51 };
 const uint8_t EIN[] = { 63, 64, 65 };
 
 /* ========== English Word mapping (alternative layout) ========== */
-/* BASIS */
 const uint8_t EN_IT_IS[] = { 0, 1, 3, 4 };
 const uint8_t EN_OCLOCK[] = { 99, 100, 101, 102, 103, 104 };
 
-/* MINUTES */
 const uint8_t EN_FIVE[] = { 28, 29, 30, 31 };
 const uint8_t EN_TEN[] = { 36, 37, 38 };
 const uint8_t EN_TWENTY[] = { 22, 23, 24, 25, 26, 27 };
@@ -147,7 +141,6 @@ const uint8_t EN_HALF[] = { 40, 41, 42, 43 };
 const uint8_t EN_PAST[] = { 44, 45, 46, 47 };
 const uint8_t EN_TO[] = { 33, 34 };
 
-/* HOURS */
 const uint8_t EN_ONE[] = { 63, 64, 65 };
 const uint8_t EN_TWO[] = { 74, 75, 76 };
 const uint8_t EN_THREE[] = { 59, 58, 57, 56, 55 };
@@ -161,7 +154,6 @@ const uint8_t EN_TEN_H[] = { 107, 108, 109 };
 const uint8_t EN_ELEVEN[] = { 77, 78, 79, 80, 81, 82 };
 const uint8_t EN_TWELVE[] = { 93, 94, 95, 96, 97, 98 };
 
-/* MINUTENPUNKTE */
 const uint8_t MIN_LEDS[4] = { 110, 111, 112, 113 };
 
 /* ========== Helpers: avoid touching WIFI_LEDS when drawing words ========== */
@@ -233,7 +225,7 @@ void showHourTargetEN(uint8_t h) {
   switch (h) {
     case 1: setWordTarget(EN_ONE, 3); break;
     case 2: setWordTarget(EN_TWO, 3); break;
-    case 3: setWordTarget(EN_THREE, 5); break; // note: EN_THREE has indices 59,58,57,56,55 -> length 5
+    case 3: setWordTarget(EN_THREE, 5); break;
     case 4: setWordTarget(EN_FOUR, 4); break;
     case 5: setWordTarget(EN_FIVE_H, 4); break;
     case 6: setWordTarget(EN_SIX, 3); break;
@@ -532,7 +524,6 @@ void effectMatrix(int hour, int minute) {
     if (!isWifiLed(i)) leds[i].fadeToBlackBy(45);
   }
 
-  // Update and draw drops
   for (int col = 0; col < GRID_COLS; col++) {
     MatrixDrop &d = matrixDrops[col];
     d.counter++;
@@ -552,7 +543,6 @@ void effectMatrix(int hour, int minute) {
     }
   }
 
-  // Random dim green flickers
   if (random8() < 90) {
     uint8_t idx = random8(0, 110);
     if (!isWifiLed(idx)) leds[idx] += CRGB(0, random8(10, 35), 0);
@@ -1482,7 +1472,6 @@ label {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom Color Picker Styling */
 .custom-picker-container {
   position: relative;
   width: 100%;
@@ -1649,7 +1638,6 @@ label {
   transform: scale(0.9);
 }
 
-/* Range Slider Styling */
 .range-container {
   display: flex;
   flex-direction: column;
@@ -1772,7 +1760,6 @@ select {
   stroke-width: 2;
 }
 
-/* RTC Display */
 .rtc-container {
   display: flex;
   align-items: center;
@@ -1800,7 +1787,6 @@ select {
   filter: drop-shadow(0 0 4px var(--glow-color));
 }
 
-/* Buttons */
 button {
   width: 100%;
   height: 52px;
@@ -1866,7 +1852,6 @@ button:hover svg {
   margin-top: 24px;
 }
 
-/* Spinner for actions */
 .spinner {
   display: none;
   width: 20px;
@@ -1894,7 +1879,6 @@ button.loading {
   opacity: 0.8;
 }
 
-/* Custom Toggle Switch */
 .switch-container {
   position: relative;
   display: inline-block;
@@ -2219,12 +2203,10 @@ const colInput = document.getElementById('col');
 
 function updateColorGlow(hexColor) {
   document.documentElement.style.setProperty('--primary-color', hexColor);
-  // Convert hex to rgba
   let r = parseInt(hexColor.slice(1, 3), 16);
   let g = parseInt(hexColor.slice(3, 5), 16);
   let b = parseInt(hexColor.slice(5, 7), 16);
   
-  // Calculate relative luminance to make sure colors aren't too dark or invisible
   let luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
   
   if (luminance < 0.2) {
@@ -2236,9 +2218,9 @@ function updateColorGlow(hexColor) {
 }
 
 // Custom Color Picker Logic
-let currentH = 0; // 0-1
-let currentS = 1; // 0-1
-let currentV = 1; // 0-1
+let currentH = 0;
+let currentS = 1;
+let currentV = 1;
 
 const svPlane = document.getElementById('sv-plane');
 const svHandle = document.getElementById('sv-handle');
@@ -2313,7 +2295,6 @@ function togglePicker() {
   document.querySelector('.custom-picker-container').classList.toggle('open');
 }
 
-// Set Preset Colors
 function setPresetColor(hex) {
   const rgb = hexToRgb(hex);
   if (rgb) {
@@ -2353,7 +2334,6 @@ function updatePickerUI() {
   updateColorGlow(hex);
 }
 
-// Drag Handlers for SV Plane
 function handleSvMove(e) {
   e.preventDefault();
   const rect = svPlane.getBoundingClientRect();
@@ -2444,7 +2424,6 @@ function initColorPicker() {
 // Initial picker & glow setup
 initColorPicker();
 
-// Slider inputs
 document.getElementById('day').oninput = function(){
   document.getElementById('dayv').innerText = this.value;
 }
@@ -2615,7 +2594,6 @@ void handleSave() {
     Serial.println(server.arg(i));
   }
 
-  // Save to Preferences
   prefs.begin("wortuhr", false);
   prefs.putUChar(P_DB, dayBrightPercent);
   prefs.putUChar(P_NB, nightBrightPercent);
@@ -2630,7 +2608,6 @@ void handleSave() {
   prefs.putBool(P_BT, bedtimeMode);
   prefs.end();
 
-  // Apply timezone instantly
   configTzTime(TZ_OPTIONS[timezoneIndex], "de.pool.ntp.org", "pool.ntp.org");
 
   struct tm timeinfo;
@@ -2641,7 +2618,6 @@ void handleSave() {
     currentMin = timeinfo.tm_min;
   }
 
-  // Apply visual changes instantly
   uint8_t effectivePercent = isNightHour(currentHour) ? nightBrightPercent : dayBrightPercent;
   uint8_t brightnessVal = map(effectivePercent, 0, 100, 0, 255);
   FastLED.setBrightness(brightnessVal);
@@ -2739,7 +2715,6 @@ void handleApiState() {
   }
 
   if (changed) {
-    // Save to Preferences
     prefs.begin("wortuhr", false);
     prefs.putUChar(P_DB, dayBrightPercent);
     prefs.putUChar(P_NB, nightBrightPercent);
@@ -2750,7 +2725,6 @@ void handleApiState() {
     prefs.putBool(P_BT, bedtimeMode);
     prefs.end();
 
-    // Apply visual updates instantly
     uint8_t effectivePercent = isNightHour(currentHour) ? nightBrightPercent : dayBrightPercent;
     uint8_t brightnessVal = map(effectivePercent, 0, 100, 0, 255);
     FastLED.setBrightness(brightnessVal);
@@ -2886,11 +2860,9 @@ void showTimeAndFade(int h, int m) {
 void startAnimation() {
   FastLED.setBrightness(25);  // Reduzierte Starthelligkeit zur Vermeidung von USB-Brownouts
 
-  // alles aus
   fill_solid(leds, NUM_LEDS, CRGB::Black);
   FastLED.show();
 
-  // Reihenfolge mischen
   uint8_t order[NUM_LEDS];
   for (int i = 0; i < NUM_LEDS; i++) order[i] = i;
 
@@ -2901,11 +2873,10 @@ void startAnimation() {
     order[j] = t;
   }
 
-  // LEDs zufällig bunt einschalten
   for (int i = 0; i < NUM_LEDS; i++) {
     leds[order[i]] = CHSV(random8(), 255, 200);
     FastLED.show();
-    delay(35);  // bestimmt Gesamtdauer
+    delay(35);
   }
 
   delay(500);
@@ -2999,7 +2970,6 @@ void setup() {
       Serial.println("NTP-Synchronisierung in der Startphase fehlgeschlagen. Wird im Hintergrund fortgesetzt.");
     }
 
-    // Webserver im Heimnetzwerk starten
     server.on("/", handleRoot);
     server.on("/save", handleSave);
     server.on("/api/state", handleApiState);
@@ -3007,13 +2977,11 @@ void setup() {
     server.onNotFound(handleNotFound);
     server.begin();
 
-    // mDNS im Heimnetzwerk starten
     if (MDNS.begin("wordclock")) {
       Serial.println("mDNS-Responder gestartet (http://wordclock.local)");
       MDNS.addService("http", "tcp", 80);
     }
 
-    // OTA (Over-The-Air) Update initialisieren
     ArduinoOTA.setHostname("wordclock");
     ArduinoOTA.setPassword("wordclock");
 
@@ -3034,7 +3002,6 @@ void setup() {
 
     ArduinoOTA.onProgress([](unsigned int progress, unsigned int total) {
       uint8_t percent = (progress / (total / 100));
-      // Fortschrittsbalken auf den LEDs anzeigen (erste Reihe = 11 LEDs)
       uint8_t litLeds = map(percent, 0, 100, 0, NUM_LEDS);
       for (int i = 0; i < NUM_LEDS; i++) {
         leds[i] = (i < litLeds) ? CRGB(0, 0, 150) : CRGB::Black;
@@ -3049,7 +3016,6 @@ void setup() {
       else if (error == OTA_CONNECT_ERROR) Serial.println("Connect fehlgeschlagen");
       else if (error == OTA_RECEIVE_ERROR) Serial.println("Receive fehlgeschlagen");
       else if (error == OTA_END_ERROR) Serial.println("End fehlgeschlagen");
-      // Fehler: LEDs rot
       fill_solid(leds, NUM_LEDS, CRGB(150, 0, 0));
       FastLED.show();
     });
@@ -3057,7 +3023,6 @@ void setup() {
     ArduinoOTA.begin();
     Serial.println("OTA bereit (Hostname: wordclock, Passwort: wordclock)");
 
-    // UDP Broadcast-Server starten
     udp.begin(UDP_PORT);
     Serial.print("UDP Broadcast Server gestartet auf Port ");
     Serial.println(UDP_PORT);
@@ -3111,7 +3076,6 @@ void loop() {
     }
   }
 
-  // NTP-Status im Betrieb prüfen
   struct tm timeinfo;
   bool timeValid = false;
   if (getLocalTime(&timeinfo)) {
@@ -3132,7 +3096,6 @@ void loop() {
     }
     // Stundenwechsel-Tracking aktualisieren (für den Fall, dass min > 0)
     if (timeinfo.tm_min != 0 && lastChimeHour != currentHourForChime) {
-      // Verpasste Stunde (z.B. nach Neustart) nicht nachholen
       lastChimeHour = currentHourForChime;
     }
   }
@@ -3145,7 +3108,6 @@ void loop() {
     FastLED.show();
   } else if (timeValid) {
     if (effectMode == 0) {
-      // Standard-Modus: nur bei Minutenwechsel aktualisieren
       applyWifiStatusVisuals();
       if (timeinfo.tm_min != lastMinute) {
         lastMinute = timeinfo.tm_min;
@@ -3154,11 +3116,9 @@ void loop() {
         FastLED.show();
       }
     } else if (effectMode == 7) {
-      // Zufall-Modus
       lastMinute = timeinfo.tm_min;
       handleRandomMode(timeinfo.tm_hour, timeinfo.tm_min);
     } else {
-      // Effekt-Modi 1-6: jeden Frame aktualisieren
       lastMinute = timeinfo.tm_min;
       runEffect(effectMode, timeinfo.tm_hour, timeinfo.tm_min);
     }
